@@ -1,0 +1,164 @@
+type Query {
+  getBookById(id: ID!): Book
+  getBookByISBN(isbn: String!): Book
+  getAuthorById(id: ID!): Author
+  getWorksById(id: ID!): Works
+  searchBooks(
+    query: String
+    title: String
+    author: String
+    limit: Int
+    page: Int
+  ): [Book]
+}
+
+type Author {
+  bio: String
+  name: String
+  links: [links]
+  personal_name: String
+  death_date: String
+  alternate_names: [String]
+  created: modified
+  photos: [Int]
+  last_modified: modified
+  latest_revision: Int
+  key: String
+  birth_date: String
+  revision: Int
+  type: key
+  remote_ids: remoteIds
+}
+
+type Works {
+  title: String
+  description: String
+  covers: [Int]
+  subject_places: [String]
+  subjects: [String]
+  subject_people: [String]
+  key: String
+  authors: [author]
+  subject_times: [String]
+  type: key
+  latest_revision: Int
+  revision: Int
+  created: modified
+  last_modified: modified
+  links: [links]
+  excerpts: [excerpts]
+}
+
+type Book {
+  number_of_pages: Int
+  table_of_contents: [toc]
+  weight: String
+  covers: [Int]
+  lc_classifications: [String]
+  latest_revision: Int
+  source_records: [String]
+  title: String
+  languages: [key]
+  subjects: [String]
+  publish_country: String
+  by_statement: String
+  oclc_numbers: [String]
+  type: key
+  physical_dimensions: String
+  revision: Int
+  publishers: [String]
+  description: String
+  physical_format: String
+  key: String
+  authors: [Author]
+  publish_places: [String]
+  pagination: String
+  created: modified
+  lccn: [String]
+  notes: modified
+  identifiers: identifiers
+  isbn_13: [String]
+  dewey_decimal_class: [String]
+  isbn_10: [String]
+  publish_date: String
+  works: [key]
+  last_modified: modified
+  local_id: [String]
+  ocaid: String
+  contributions: [String]
+  first_sentence: modified
+  ia_box_id: [String]
+  edition_name: String
+  translation_of: String
+  series: [String]
+  copyright_date: String
+  contributors: [contributors]
+  translated_from: [key]
+}
+
+type remoteIds {
+  wikidata: String
+  isni: String
+  viaf: String
+}
+
+type excerpts {
+  excerpt: String
+  comment: String
+  author: key
+}
+
+type links {
+  title: String
+  url: String
+  type: key
+}
+
+type contributors {
+  role: String
+  name: String
+}
+
+type collection {
+  name: String
+}
+
+type toc {
+  title: String
+  level: Int
+  type: key
+}
+
+type modified {
+  type: String
+  value: String
+}
+
+type identifiers {
+  goodreads: [String]
+  librarything: [String]
+  amazon: [String]
+  google: [String]
+  project_gutenberg: [String]
+  deposito_legal: [String]
+}
+
+type key {
+  key: String
+}
+
+type author {
+  author: key
+  type: key
+}
+
+type BooksFilter {
+  subject: String
+  title: String
+}
+
+type BooksInput {
+  limit: Int
+  offset: Int
+  filter: BooksFilter
+}
